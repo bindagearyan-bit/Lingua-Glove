@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Lingua Glove</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { dark: { 900: '#0D0D0D', 800: '#121826', 700: '#1A2235' }, brand: { orange: '#FF6B00', blue: '#4D9FFF' }, text: { main: '#EAEAEA', muted: '#8A94A6' } }, fontFamily: { heading: ['Poppins', 'sans-serif'], body: ['Inter', 'sans-serif'] } } } }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="font-body text-text-main antialiased bg-dark-900 min-h-screen relative overflow-x-hidden flex flex-col">
+
+    <!-- Navbar -->
+    <nav
+        class="w-full p-6 flex justify-between items-center z-20 border-b border-white/5 bg-dark-900/50 backdrop-blur-md sticky top-0">
+        <a href="index.html"
+            class="text-2xl font-black tracking-widest text-white hover:opacity-80 transition-opacity font-heading">
+            LINGUA<span class="text-brand-orange">GLOVE</span>
+        </a>
+        <div class="hidden md:flex gap-8 text-sm font-medium items-center text-text-muted">
+            <a href="index.html" class="hover:text-brand-blue transition-colors">Home</a>
+            <a href="conversation.html" class="hover:text-brand-blue transition-colors">Live App</a>
+            <a href="learning.html" class="hover:text-brand-blue transition-colors">Learn Signs</a>
+            <a href="tts-settings.html" class="hover:text-brand-blue transition-colors">TTS Config</a>
+            <a href="emergency.html" class="text-red-400 hover:text-red-300 transition-colors">Emergency</a>
+            <a href="about.html" class="text-brand-orange transition-colors">About</a>
+            <a href="contact.html" class="hover:text-brand-blue transition-colors">Contact</a>
+            <a href="auth.html" class="btn-secondary py-2 px-4 text-xs ml-4">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Main Content: About -->
+    <div class="flex-1 relative z-10 w-full max-w-[1400px] mx-auto p-6 max-w-4xl space-y-12 mt-10 animate-fade-in-up">
+
+        <div class="text-center">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-blue/30 bg-brand-blue/10 text-brand-blue text-sm mb-6">
+                <i data-lucide="help-circle" class="w-4 h-4"></i> Get to know us
+            </div>
+            <h2 class="text-4xl md:text-5xl font-black mb-6 font-heading">
+                About <span class="gradient-text">LINGUA GLOVE</span>
+            </h2>
+            <p class="text-text-muted text-lg max-w-2xl mx-auto leading-relaxed mb-6">
+                LINGUA GLOVE was built to bridge the communication gap. Our hardware sign-to-speech project features
+                real-time inference on edge devices (ESP32) allowing low latency translation without absolute dependency
+                on a camera.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="glass-card p-8 hover:-translate-y-2 transition-transform duration-300">
+                <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-brand-orange mb-6">
+                    <i data-lucide="heart" class="w-6 h-6 fill-current"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4 font-heading">Our Mission</h3>
+                <p class="text-text-muted mb-4">
+                    We aim to break down barriers between the deaf/mute community and the rest of the world. Sign
+                    language is rich and expressive, and our technology helps translate it natively and seamlessly.
+                </p>
+                <p class="text-text-muted">
+                    We believe that technology should be accessible to everyone, everywhere. By utilizing edge
+                    computing, we bypass the need for internet connectivity, making LINGUA GLOVE a truly portable
+                    solution.
+                </p>
+            </div>
+
+            <div class="glass-card p-8 hover:-translate-y-2 transition-transform duration-300 border-brand-blue/20">
+                <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-brand-blue mb-6">
+                    <i data-lucide="zap" class="w-6 h-6 fill-current"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4 font-heading">How It Works</h3>
+                <p class="text-text-muted mb-4">
+                    LINGUA GLOVE is equipped with flexible sensors and accelerometers that track finger movements and
+                    hand orientation. This data is fed into a lightweight machine learning model running directly on an
+                    ESP32 microcontroller.
+                </p>
+                <p class="text-text-muted">
+                    The device instantly recognizes the gesture and converts it to speech output, enabling smooth,
+                    natural, and immediate conversations.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer Minimal -->
+    <footer
+        class="p-4 text-center text-xs text-text-muted z-20 border-t border-white/5 bg-dark-900/50 backdrop-blur-md w-full mt-auto">
+        <p>Project by DY Patil College of Eng & Tech FYBTech CSE (AI & ML) Students | Lingua Glove &copy; <span
+                id="year"></span></p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

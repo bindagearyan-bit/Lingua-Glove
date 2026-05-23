@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Signs - Lingua Glove</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { 900: '#0D0D0D', 800: '#121826', 700: '#1A2235' },
+                        brand: { orange: '#FF6B00', blue: '#4D9FFF' },
+                        text: { main: '#EAEAEA', muted: '#8A94A6' }
+                    },
+                    fontFamily: { heading: ['Poppins', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <!-- Base Styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="font-body text-text-main antialiased bg-dark-900 min-h-screen relative overflow-hidden flex flex-col">
+
+    <!-- Navbar -->
+    <nav
+        class="w-full p-6 flex justify-between items-center z-20 border-b border-white/5 bg-dark-900/50 backdrop-blur-md sticky top-0">
+        <a href="index.html"
+            class="text-2xl font-black tracking-widest text-white hover:opacity-80 transition-opacity font-heading">
+            LINGUA<span class="text-brand-orange">GLOVE</span>
+        </a>
+        <div class="hidden md:flex gap-8 text-sm font-medium items-center text-text-muted">
+            <a href="index.html" class="hover:text-brand-blue transition-colors">Home</a>
+            <a href="conversation.html" class="hover:text-brand-blue transition-colors">Live App</a>
+            <a href="learning.html" class="text-brand-orange transition-colors">Learn Signs</a>
+            <a href="tts-settings.html" class="hover:text-brand-blue transition-colors">TTS Config</a>
+            <a href="emergency.html" class="text-red-400 hover:text-red-300 transition-colors">Emergency</a>
+            <a href="about.html" class="hover:text-brand-blue transition-colors">About</a>
+            <a href="contact.html" class="hover:text-brand-blue transition-colors">Contact</a>
+            <a href="auth.html" class="btn-secondary py-2 px-4 text-xs ml-4">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Main Content: Learning -->
+    <div class="p-6 max-w-6xl mx-auto h-[calc(100vh-100px)] flex flex-col md:flex-row gap-8 w-full relative z-10">
+
+        <!-- Sidebar List -->
+        <div class="w-full md:w-1/3 glass-card p-6 flex flex-col">
+            <div class="flex items-center gap-3 mb-8 pb-4 border-b border-white/10">
+                <i data-lucide="book-open" class="text-brand-blue w-7 h-7"></i>
+                <h2 class="text-2xl font-black font-heading">Sign Library</h2>
+            </div>
+            <div id="signList" class="flex-1 overflow-y-auto pr-2 space-y-3">
+                <!-- Buttons injected via JS -->
+            </div>
+        </div>
+
+        <!-- Main Simulation Area -->
+        <div class="w-full md:w-2/3 glass-card p-8 flex flex-col justify-center items-center relative overflow-hidden">
+
+            <!-- Default Empty State -->
+            <div id="emptyState" class="text-center text-text-muted z-10 animate-fade-in-up">
+                <i data-lucide="hand" class="w-16 h-16 mx-auto mb-6 opacity-20"></i>
+                <h3 class="text-2xl font-bold mb-2 text-white/50">Select a sign to start learning</h3>
+                <p>Choose a gesture from the library to view the simulation.</p>
+            </div>
+
+            <!-- Active Sign State -->
+            <div id="activeSignState" class="hidden text-center w-full max-w-lg z-10 animate-fade-in-up">
+
+                <div
+                    class="w-48 h-48 mx-auto bg-dark-900 border-2 border-brand-blue/30 rounded-3xl flex items-center justify-center text-7xl mb-8 relative shadow-[0_0_30px_rgba(77,159,255,0.1)] overflow-hidden">
+                    <img id="signImage" src="" alt="" class="w-full h-full object-cover animate-pulse">
+
+                    <!-- Overlay Scanning line -->
+                    <div
+                        class="absolute left-0 w-full h-1 bg-brand-blue/50 blur-[2px] z-20 top-0 bottom-0 animate-[pulseGlow_2s_infinite]">
+                    </div>
+                </div>
+
+                <h3 id="signTitle" class="text-4xl font-heading font-black mb-4 gradient-text"></h3>
+                <p id="signDesc" class="text-text-muted text-lg mb-8 leading-relaxed"></p>
+
+                <div class="flex gap-4 justify-center">
+                    <button class="btn-primary flex items-center gap-2">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i> Watch Simulation
+                    </button>
+                    <button class="btn-secondary flex items-center gap-2 border-white/20 text-white">
+                        <i data-lucide="rotate-ccw" class="w-5 h-5"></i> Interactive Practice
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ambient BG -->
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-blue/5 rounded-full blur-[100px] pointer-events-none">
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/learning.js"></script>
+</body>
+
+</html>
